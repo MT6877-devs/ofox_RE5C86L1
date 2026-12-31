@@ -204,6 +204,12 @@ def main():
             'missing removable storage entries in twrp.flags')
     require('/dev/block/sda' not in flags_text and '/dev/block/sdb' not in flags_text,
             'refusing preloader block device (sda/sdb) in twrp.flags')
+    for line in flags_text.splitlines():
+        s = line.strip()
+        if s and not s.startswith('#'):
+            parts = s.split()
+            if len(parts) >= 2 and parts[1] == 'auto' and 'ignoreblkid' in s:
+                raise SystemExit('twrp.flags must not combine auto with ignoreblkid: ' + s)
     require(not any(p.startswith('lib/modules/') for p in image), 'module overlay')
     print('Layout checks passed. Boot and AVB acceptance untested.')
     print('SHA-256:', sha256(candidate).hexdigest())

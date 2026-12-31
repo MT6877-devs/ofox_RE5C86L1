@@ -13,9 +13,10 @@ status() {
     setprop twrp.p1.media "$1" 2>/dev/null || :
 }
 stop() { status "$1"; exit 1; }
-[ "$(getprop ro.twrp.boot)" = 1 ] && [ "$(getprop ro.twrp.fastbootd)" = 0 ] &&
-[ "$(getprop ro.product.device)" = RE5C86L1 ] && [ "$(getprop ro.boot.hardware)" = mt6877 ] ||
-    { echo 'Only for RMX3870IN TWRP.'; exit 1; }
+[ "$(getprop ro.twrp.fastbootd)" != 1 ] &&
+[ "$(getprop ro.product.device)" = RE5C86L1 ] &&
+{ [ "$(getprop ro.boot.hardware)" = mt6877 ] || [ "$(getprop ro.hardware)" = mt6877 ] || [ "$(getprop ro.board.platform)" = mt6877 ]; } ||
+    { echo 'Only for RE5C86L1 recovery.'; exit 1; }
 [ "$#" = 2 ] || stop 'Use sd or usb and open or eject'
 case "$1" in
     sd)  dest=/external_sd; label=microSD ;;
