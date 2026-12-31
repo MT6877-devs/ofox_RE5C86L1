@@ -1,5 +1,6 @@
 # Removable storage for RE5C86L1 (RMX3870 / RMX3869).
 # UFS layout verified from proc_partitions: sda=preloader_a, sdb=preloader_b, sdc=internal.
-# MicroSD is mmcblk0 and USB-OTG is sdd. Never map sda or sdb here!
-/external_sd  auto  /dev/block/mmcblk0p1  /dev/block/mmcblk0  flags=display="MicroSD Card";storage;removable;fsflags="utf8"
-/usb_otg      auto  /dev/block/sdd1       /dev/block/sdd      flags=display="USB-OTG";storage;removable;fsflags="utf8"
+# MicroSD is mmcblk0 (hardware-tested with ignoreblkid) and USB-OTG is sdd.
+# Never map sda or sdb here! For USB-OTG power, run: p1-media usb enable
+/external_sd  auto  /dev/block/mmcblk0p1  /dev/block/mmcblk0  flags=display="MicroSD Card";storage;removable;ignoreblkid;fsflags="utf8"
+/usb_otg      auto  /dev/block/sdd1       /dev/block/sdd      flags=display="USB-OTG";storage;removable;ignoreblkid;fsflags="utf8"

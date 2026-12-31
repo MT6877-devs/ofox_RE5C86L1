@@ -173,6 +173,8 @@ def main():
         require(image.get(path), 'missing ' + path)
     require(b'/dev/p1-binder/libbinder_ndk.so' in image['system/bin/recovery'],
             'P1 Trustonic startup hook missing or stale')
+    require(b'P1-T4 touch wake complete' in image['system/bin/recovery'],
+            'RE5C86L1 touch wake patch missing from recovery binary')
     prop_lines = image['prop.default'].splitlines()
     require(any(p in prop_lines for p in (
         b'ro.vendor.build.security_patch=2099-12-31',
@@ -196,6 +198,7 @@ def main():
         require(image.get(path) == value, 'built firmware ' + path)
     for target, local in [('system/etc/recovery.fstab', 'recovery.fstab'),
                           ('system/etc/twrp.flags', 'recovery/root/system/etc/twrp.flags'),
+                          ('system/bin/p1-media', 'recovery/root/system/bin/p1-media'),
                           ('init.recovery.mt6877.rc', 'recovery/root/init.recovery.mt6877.rc')]:
         require(image.get(target) == (TREE / local).read_bytes(), 'wrong ' + target)
     flags_text = image['system/etc/twrp.flags'].decode('utf-8', errors='strict')
