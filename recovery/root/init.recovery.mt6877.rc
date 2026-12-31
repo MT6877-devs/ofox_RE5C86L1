@@ -2,6 +2,11 @@ on init
     setprop sys.usb.configfs 1
     setprop sys.usb.ffs.aio_compat 1
     setprop sys.usb.controller 11201000.usb0
+    setprop ro.hardware.gatekeeper trustonic
+    setprop ro.hardware.kmsetkey trustonic
+    setprop ro.vendor.mtk_trustonic_tee_support 1
+    setprop ro.vendor.mtk_tee_gp_support 1
+    setprop ro.crypto.volume.filenames_mode aes-256-cts
 
     # Only the two AIDL HALs use this private directory on tmpfs.
     # Keep Binder and its NDK adapter together. The P1 vendor C++ runtime
@@ -15,6 +20,7 @@ on property:recovery.p1.start_hal=1
     mkdir /mnt/vendor 0755 root root
     mkdir /mnt/vendor/persist 0755 root root
     mount ext4 /dev/block/by-name/persist /mnt/vendor/persist ro nosuid nodev noatime noload
+    wait /dev/mobicore 5
     chown system system /dev/mobicore
     chmod 0660 /dev/mobicore
     chown system system /dev/mobicore-user

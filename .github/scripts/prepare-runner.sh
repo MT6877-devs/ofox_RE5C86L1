@@ -32,8 +32,8 @@ sudo apt-get install -qq -y --no-install-recommends git gnupg flex bison build-e
 wait "$cleanup_pid"
 
 swap_kib=$(awk '/^SwapTotal:/{print $2}' /proc/meminfo)
-if (( swap_kib < 8388608 && $(free_space) >= 81 )); then
-    extra_mib=$((8192 - swap_kib / 1024))
+if (( swap_kib < 12582912 && $(free_space) >= 85 )); then
+    extra_mib=$((12288 - swap_kib / 1024))
     sudo install -m 600 /dev/null /swapfile-ofox
     sudo fallocate -l "${extra_mib}M" /swapfile-ofox
     sudo mkswap /swapfile-ofox
@@ -55,6 +55,8 @@ echo "Sync concurrency $sync_jobs, compiler concurrency $jobs"
     echo "SYNC_JOBS=$sync_jobs"
     echo "OFOX_BUILD_JOBS=$jobs"
     echo "NINJA_HIGHMEM_NUM_JOBS=1"
+    echo "GOMEMLIMIT=10GiB"
+    echo "GOGC=50"
     echo "CCACHE_DIR=$HOME/fox/out/ccache"
 } >> "$GITHUB_ENV"
 

@@ -192,8 +192,14 @@ def main():
     for path, value in firmware.items():
         require(image.get(path) == value, 'built firmware ' + path)
     for target, local in [('system/etc/recovery.fstab', 'recovery.fstab'),
+                          ('system/etc/twrp.flags', 'recovery/root/system/etc/twrp.flags'),
                           ('init.recovery.mt6877.rc', 'recovery/root/init.recovery.mt6877.rc')]:
         require(image.get(target) == (TREE / local).read_bytes(), 'wrong ' + target)
+    flags_text = image['system/etc/twrp.flags'].decode('utf-8', errors='strict')
+    require('/external_sd' in flags_text and '/usb_otg' in flags_text,
+            'missing removable storage entries in twrp.flags')
+    require('/dev/block/sda' not in flags_text and '/dev/block/sdb' not in flags_text,
+            'refusing preloader block device (sda/sdb) in twrp.flags')
     require(not any(p.startswith('lib/modules/') for p in image), 'module overlay')
     print('Layout checks passed. Boot and AVB acceptance untested.')
     print('SHA-256:', sha256(candidate).hexdigest())
