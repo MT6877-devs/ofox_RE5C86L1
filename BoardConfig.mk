@@ -72,9 +72,14 @@ BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_VNDK_VERSION := current
-# Installed RMX3870/RMX3869 .940 vendor/build.prop. Must match stock for KeyMint 3.0.
-VENDOR_SECURITY_PATCH := 2025-10-01
-PLATFORM_SECURITY_PATCH := 2025-10-01
+# Encryption bypass (classic OrangeFox/TWRP future-SPL override for decryption).
+# Note: tools/trustonic.patch still validates /vendor/build.prop on the phone
+# against the actual installed .940 incremental and 2025-10-01 patch level.
+PLATFORM_VERSION := 99
+PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
+PLATFORM_SECURITY_PATCH := 2099-12-31
+BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
+VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab
 TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
 TARGET_RECOVERY_NO_APEX := true

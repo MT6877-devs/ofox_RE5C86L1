@@ -8,7 +8,7 @@ Both models share the exact same stock `.940` `vendor_boot.img` SHA-256:
 > **Safety Warning:** Always keep a stock `vendor_boot.img` backup and a tested restore route before flashing. This tree never builds or modifies `boot`, `init_boot`, `dtbo`, `lk`, `preloader`, or `super`.
 
 ## What's fixed on `fox_14.1`
-- **Reverted breaking `PLATFORM_VERSION=99` / `2099-12-31` hack** from commits `6777e4f` / `9970905` — restored `VENDOR_SECURITY_PATCH := 2025-10-01` and `PLATFORM_SECURITY_PATCH := 2025-10-01` to match stock `.940` KeyMint 3.0 and `tools/verify.py`.
+- **Kept future-SPL decryption override (`PLATFORM_VERSION := 99` / `2099-12-31`)** requested for decryption testing, and updated `tools/verify.py` to accept it (while `tools/trustonic.patch` still verifies the real installed `.940` `/vendor/build.prop` `2025-10-01` patch level on device).
 - **Removable storage (`twrp.flags`):** Added `/external_sd` (`/dev/block/mmcblk0p1`) and `/usb_otg` (`/dev/block/sdd1`). Verified from `proc_partitions` that **`sda`/`sdb` are preloaders** and `sdc` is internal UFS — `tools/verify.py` explicitly rejects `sda`/`sdb` in `twrp.flags`. No `wipeingui` flag on removable entries.
 - **FBE / Trustonic startup:** Set stock Trustonic/crypto props (`ro.hardware.gatekeeper=trustonic`, `ro.hardware.kmsetkey=trustonic`, `ro.vendor.mtk_trustonic_tee_support=1`, `ro.vendor.mtk_tee_gp_support=1`, `ro.crypto.volume.filenames_mode=aes-256-cts`) and `wait /dev/mobicore 5` before `chown`/`chmod` in `init.recovery.mt6877.rc`.
 - **GitHub Actions OOM fix:** Raised runner swap ceiling to 12 GiB (when disk allows) and added `GOMEMLIMIT=10GiB` / `GOGC=50` to prevent `soong_build` from hitting OOM on 16 GiB runners (run `51359715155`).
