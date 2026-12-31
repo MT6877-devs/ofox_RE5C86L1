@@ -75,8 +75,8 @@ BOARD_VNDK_VERSION := current
 # Match stock .940 Android 15 / 2025-10-01 security patch level.
 # Trustonic KeyMint 3.0 & DrAndroid load cleanly now; future SPL (2099-12-31)
 # risks KEY_REQUIRES_UPGRADE and incompatible persisted key blobs.
+# Do NOT override PLATFORM_VERSION_LAST_STABLE (fox_14.1 cts.mk validates it against 14).
 PLATFORM_VERSION := 15
-PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
 PLATFORM_SECURITY_PATCH := 2025-10-01
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
