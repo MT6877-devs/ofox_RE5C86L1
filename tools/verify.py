@@ -173,8 +173,6 @@ def main():
         require(image.get(path), 'missing ' + path)
     require(b'/dev/p1-binder/libbinder_ndk.so' in image['system/bin/recovery'],
             'P1 Trustonic startup hook missing or stale')
-    require(b'P1-T4 touch wake complete' in image['system/bin/recovery'],
-            'RE5C86L1 touch wake patch missing from recovery binary')
     prop_lines = image['prop.default'].splitlines()
     require(any(p in prop_lines for p in (
         b'ro.vendor.build.security_patch=2099-12-31',

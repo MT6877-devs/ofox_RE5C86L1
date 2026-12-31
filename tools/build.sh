@@ -13,12 +13,6 @@ fi
 # Reject a stale or partially patched checkout before compiling.
 grep -q 'recovery.p1.start_keystore' "$pm" &&
     patch --batch --dry-run --fuzz=0 -R -p1 < "$tree/tools/trustonic.patch" || exit 1
-# Apply RE5C86L1 touchscreen wake fix (ported from @ritam48's TWRP tree).
-gui=bootable/recovery/gui/gui.cpp
-if ! grep -q 'P1-T4 touch wake complete' "$gui"; then
-    patch --batch --forward --fuzz=0 -p1 < "$tree/tools/touch.patch" || exit 1
-fi
-patch --batch --dry-run --fuzz=0 -R -p1 < "$tree/tools/touch.patch" || exit 1
 grep -q 'aidl/android/hardware/gatekeeper/IGatekeeper.h' system/vold/Decrypt.cpp || {
     echo "Missing AIDL Gatekeeper support in system/vold" >&2
     exit 1
