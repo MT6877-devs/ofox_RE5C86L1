@@ -72,12 +72,12 @@ BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_VNDK_VERSION := current
-# Encryption bypass (classic OrangeFox/TWRP future-SPL override for decryption).
-# Note: tools/trustonic.patch still validates /vendor/build.prop on the phone
-# against the actual installed .940 incremental and 2025-10-01 patch level.
-PLATFORM_VERSION := 99
+# Match stock .940 Android 15 / 2025-10-01 security patch level.
+# Trustonic KeyMint 3.0 & DrAndroid load cleanly now; future SPL (2099-12-31)
+# risks KEY_REQUIRES_UPGRADE and incompatible persisted key blobs.
+PLATFORM_VERSION := 15
 PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
-PLATFORM_SECURITY_PATCH := 2099-12-31
+PLATFORM_SECURITY_PATCH := 2025-10-01
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 VENDOR_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/recovery.fstab

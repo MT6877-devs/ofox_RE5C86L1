@@ -17,6 +17,19 @@ grep -q 'aidl/android/hardware/gatekeeper/IGatekeeper.h' system/vold/Decrypt.cpp
     echo "Missing AIDL Gatekeeper support in system/vold" >&2
     exit 1
 }
+# Fix null dereference in fox_14.1 KeyStorage.cpp when KeyMint returns no upgraded blob.
+ks=system/vold/KeyStorage.cpp
+if grep -q '^    // if (!opHandle.getUpgradedBlob()) return opHandle;$' "$ks"; then
+    patch --batch --forward --fuzz=0 -p1 < "$tree/tools/keystorage.patch" || exit 1
+fi
+patch --batch --dry-run --fuzz=0 -R -p1 < "$tree/tools/keystorage.patch" || exit 1
+# Provide task_profiles.json so logd does not SIGABRT looking for SCHED_SP_BACKGROUND.
+if [ -f system/core/libprocessgroup/profiles/task_profiles.json ]; then
+    install -Dm644 system/core/libprocessgroup/profiles/task_profiles.json \
+        "$tree/recovery/root/system/etc/task_profiles.json"
+else
+    echo "WARN: task_profiles.json missing in checkout; logd may crash" >&2
+fi
 # The upstream script ends with an optional file test that can return 1.
 source build/envsetup.sh
 declare -F lunch mka gettop >/dev/null && [[ -n "$FOX_MANIFEST_ROOT" ]] || {

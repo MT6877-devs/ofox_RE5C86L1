@@ -174,10 +174,8 @@ def main():
     require(b'/dev/p1-binder/libbinder_ndk.so' in image['system/bin/recovery'],
             'P1 Trustonic startup hook missing or stale')
     prop_lines = image['prop.default'].splitlines()
-    require(any(p in prop_lines for p in (
-        b'ro.vendor.build.security_patch=2099-12-31',
-        b'ro.vendor.build.security_patch=2025-10-01')),
-        'unexpected vendor security patch level in prop.default')
+    require(b'ro.vendor.build.security_patch=2025-10-01' in prop_lines,
+            'vendor security patch level must match stock .940 (2025-10-01) in prop.default')
     rc = image['init.recovery.mt6877.rc'].decode()
     for name in ('libbinder.so', 'libbinder_ndk.so'):
         require(image.get('system/lib64/' + name) and

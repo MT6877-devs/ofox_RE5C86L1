@@ -87,7 +87,7 @@
 +
  void TWPartitionManager::Decrypt_Data() {
  	#ifdef TW_INCLUDE_CRYPTO
-@@ -687,4 +764,13 @@
+@@ -687,4 +764,21 @@
  				Mount_By_Path(Decrypt_Data->Key_Directory, false);
  		if (!Decrypt_Data->Key_Directory.empty()) {
 +			if (!Key_Directory_Partition || !Key_Directory_Partition->Is_Mounted()) {
@@ -98,16 +98,24 @@
 +				LOGERR("RE5C86L1 FBE: vendor mount failed\n");
 +				return;
 +			}
++			if (!Is_Mounted_By_Path("/odm") && !Mount_By_Path("/odm", false)) {
++				LOGERR("RE5C86L1 FBE: odm mount failed\n");
++				return;
++			}
++			if (access("/odm/etc/vintf/manifest_dsds.xml", R_OK) != 0) {
++				LOGERR("RE5C86L1 FBE: /odm/etc/vintf/manifest_dsds.xml unreadable (errno=%d)\n", errno);
++				return;
++			}
 +			if (!StartP1Trustonic()) return;
  			Set_Crypto_Type("file");
  #ifdef TW_INCLUDE_FBE_METADATA_DECRYPT
-@@ -703 +789 @@
+@@ -703 +797 @@
 -						LOGERR("Unable to decrypt FBE device\n");
 +						LOGERR("RE5C86L1 FBE: device storage setup failed\n");
-@@ -707 +793 @@
+@@ -707 +801 @@
 -					LOGINFO("Failed to mount data after metadata decrypt\n");
 +					LOGINFO("RE5C86L1 FBE: data mount failed after metadata\n");
-@@ -710 +796 @@
+@@ -710 +804 @@
 -				LOGINFO("Unable to decrypt metadata encryption\n");
 +				LOGINFO("RE5C86L1 FBE: metadata decryption failed\n");
 --- a/bootable/recovery/etc/init/keystore2.rc

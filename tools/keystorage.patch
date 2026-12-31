@@ -1,0 +1,11 @@
+--- a/system/vold/KeyStorage.cpp
++++ b/system/vold/KeyStorage.cpp
+@@ -360,7 +360,7 @@
+     if (!opHandle) return opHandle;
+ 
+     // If key blob wasn't upgraded, nothing left to do.
+-    // if (!opHandle.getUpgradedBlob()) return opHandle;
++    if (!opHandle.getUpgradedBlob()) return opHandle;
+ 
+ //     if (already_upgraded) {
+ //         LOG(ERROR) << "Unexpected case; already-upgraded key " << upgraded_blob_file
