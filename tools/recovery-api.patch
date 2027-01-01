@@ -1,0 +1,8 @@
+--- a/build/make/core/Makefile
++++ b/build/make/core/Makefile
+@@ -2659 +2659,4 @@
+-	$(call append-recovery-ui-properties,$(PRIVATE_RECOVERY_UI_PROPERTIES),$@)
++	$(call append-recovery-ui-properties,$(PRIVATE_RECOVERY_UI_PROPERTIES),$@)
++ifeq ($(TARGET_DEVICE),RE5C86L1)
++	$(hide) sed -i 's/^ro\.board\.api_level=202404$$/ro.board.api_level=30/' $@
++endif

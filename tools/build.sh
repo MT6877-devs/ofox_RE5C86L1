@@ -5,6 +5,12 @@ export LC_ALL=C
 export FOX_BUILD_DEVICE=RE5C86L1
 export ALLOW_MISSING_DEPENDENCIES=true
 python3 "$tree/tools/verify.py" || exit 1
+# Keep Android's build API intact. Match the stock board API only in recovery.
+api_patch="$tree/tools/recovery-api.patch"
+if ! grep -Fq 'ro\.board\.api_level=202404' build/make/core/Makefile; then
+    patch --batch --forward --fuzz=0 -p1 < "$api_patch" || exit 1
+fi
+patch --force --dry-run --fuzz=0 -R -p1 < "$api_patch" || exit 1
 # The vendor partition is available just before recovery starts FBE.
 pm=bootable/recovery/partitionmanager.cpp
 if ! grep -q 'StartP1Trustonic' "$pm"; then

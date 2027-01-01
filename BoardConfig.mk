@@ -79,7 +79,7 @@ BOARD_VNDK_VERSION := current
 # register IRemotelyProvisionedComponent/default and SIGABRTs (STATUS_OK check).
 # Do NOT override PLATFORM_VERSION_LAST_STABLE (fox_14.1 cts.mk validates it against 14).
 BOARD_SHIPPING_API_LEVEL := 30
-BOARD_API_LEVEL := 30
+# tools/recovery-api.patch sets the recovery property after Android computes BOARD_API_LEVEL.
 PLATFORM_VERSION := 15
 PLATFORM_SECURITY_PATCH := 2025-10-01
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
