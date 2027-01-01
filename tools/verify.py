@@ -176,6 +176,8 @@ def main():
     prop_lines = image['prop.default'].splitlines()
     require(b'ro.vendor.build.security_patch=2025-10-01' in prop_lines,
             'vendor security patch level must match stock .940 (2025-10-01) in prop.default')
+    require(b'ro.board.api_level=30' in prop_lines,
+            'ro.board.api_level must match stock .940 (30) so keymint_norkp skips IRPC')
     rc = image['init.recovery.mt6877.rc'].decode()
     for name in ('libbinder.so', 'libbinder_ndk.so'):
         require(image.get('system/lib64/' + name) and

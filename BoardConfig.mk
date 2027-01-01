@@ -72,10 +72,14 @@ BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_VNDK_VERSION := current
-# Match stock .940 Android 15 / 2025-10-01 security patch level.
+# Match stock .940 Android 15 / 2025-10-01 security patch level & board API 30.
 # Trustonic KeyMint 3.0 & DrAndroid load cleanly now; future SPL (2099-12-31)
 # risks KEY_REQUIRES_UPGRADE and incompatible persisted key blobs.
+# With ro.board.api_level=202404, keymint@3.0-service.trustonic_norkp tries to
+# register IRemotelyProvisionedComponent/default and SIGABRTs (STATUS_OK check).
 # Do NOT override PLATFORM_VERSION_LAST_STABLE (fox_14.1 cts.mk validates it against 14).
+BOARD_SHIPPING_API_LEVEL := 30
+BOARD_API_LEVEL := 30
 PLATFORM_VERSION := 15
 PLATFORM_SECURITY_PATCH := 2025-10-01
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
